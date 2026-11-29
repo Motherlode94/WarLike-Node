@@ -22,3 +22,19 @@ test('corrupt enabled extension cannot poison unrelated valid pack',()=>{
  assert.equal(presets[0].id,'node-cinema-pack:grade');
  assert.equal(presets[0].graph.schema,'warlike-node-v2');
 });
+
+import {NODE_EXTENSION_IDS,NODE_EXTENSION_SCHEMA,NODE_EXTENSION_VERSIONS} from '../node-extension-packs.js';
+import {readFileSync as readSource} from 'node:fs';
+test('every pack published in the store is accepted, in both catalogue version styles',()=>{
+ for(const id of ['node-compositing-kit','node-cinema-pack','node-cinematic-looks','node-social-looks','node-retro-looks','node-game-trailer-looks'])assert.ok(NODE_EXTENSION_IDS.includes(id),id);
+ assert.equal(new Set(NODE_EXTENSION_IDS).size,NODE_EXTENSION_IDS.length);assert.equal(NODE_EXTENSION_SCHEMA,'warlike.node.presets.v1');assert.deepEqual([...NODE_EXTENSION_VERSIONS],['1.0','1.0.0']);
+ const store={getItem:()=>JSON.stringify(Object.fromEntries(NODE_EXTENSION_IDS.map(id=>[id,entry()])))};
+ const presets=installedNodePresets(store);assert.equal(presets.length,NODE_EXTENSION_IDS.length);assert.equal(new Set(presets.map(p=>p.id)).size,presets.length);
+ assert.ok(presets.some(p=>p.id==='node-game-trailer-looks:grade'));
+});
+test('the extensions page takes its allow-list from the same module and validates graphs on install',()=>{
+ const page=readSource(new URL('../extensions.html',import.meta.url),'utf8');
+ assert.match(page,/import \{NODE_EXTENSION_IDS,NODE_EXTENSION_SCHEMA,NODE_EXTENSION_VERSIONS,validateNodePresetPack\} from '\.\/node-extension-packs\.js'/);
+ assert.match(page,/NODE_EXTENSION_VERSIONS\.includes\(data\.version\)/);assert.match(page,/validateNodePresetPack\(payload\)/);
+ assert.doesNotMatch(page,/data\.version!=='1\.0'/);
+});

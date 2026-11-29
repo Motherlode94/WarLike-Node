@@ -1,6 +1,11 @@
 import {migrate} from './graph-core.js';
 
-export const NODE_EXTENSION_IDS=Object.freeze(['node-compositing-kit','node-cinema-pack']);
+// Packs de presets acceptés depuis WarLike Asset Stores. Un pack absent de cette liste est refusé à l'installation
+// et ignoré à la lecture : ajouter ici l'identifiant de tout nouveau pack publié dans la boutique.
+export const NODE_EXTENSION_IDS=Object.freeze(['node-compositing-kit','node-cinema-pack','node-cinematic-looks','node-social-looks','node-retro-looks','node-game-trailer-looks']);
+export const NODE_EXTENSION_SCHEMA='warlike.node.presets.v1';
+// La boutique publie ses entrées en « 1.0 » (anciennes) ou « 1.0.0 » (récentes).
+export const NODE_EXTENSION_VERSIONS=Object.freeze(['1.0','1.0.0']);
 const presetId=/^[a-z0-9][a-z0-9-]{1,49}$/;
 export function validateNodePresetPack(value){
  if(!value||!Array.isArray(value.presets)||value.presets.length>30)throw Error('Pack de nœuds invalide.');
