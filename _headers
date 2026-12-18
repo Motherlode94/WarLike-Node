@@ -1,0 +1,6 @@
+# Node : tout le code vient de ce site. Les images et vidéos sont celles que l'utilisateur importe (blob:, data:).
+# 'unsafe-inline' ne concerne que les styles.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer

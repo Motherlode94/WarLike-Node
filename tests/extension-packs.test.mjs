@@ -33,7 +33,9 @@ test('every pack published in the store is accepted, in both catalogue version s
  assert.ok(presets.some(p=>p.id==='node-game-trailer-looks:grade'));
 });
 test('the extensions page takes its allow-list from the same module and validates graphs on install',()=>{
- const page=readSource(new URL('../extensions.html',import.meta.url),'utf8');
+ // The script of the page lives in extensions.js (the security policy only allows scripts served as files).
+ assert.match(readSource(new URL('../extensions.html',import.meta.url),'utf8'),/<script type="module" src="\.\/extensions\.js"><\/script>/);
+ const page=readSource(new URL('../extensions.js',import.meta.url),'utf8');
  assert.match(page,/import \{NODE_EXTENSION_IDS,NODE_EXTENSION_SCHEMA,NODE_EXTENSION_VERSIONS,validateNodePresetPack\} from '\.\/node-extension-packs\.js'/);
  assert.match(page,/NODE_EXTENSION_VERSIONS\.includes\(data\.version\)/);assert.match(page,/validateNodePresetPack\(payload\)/);
  assert.doesNotMatch(page,/data\.version!=='1\.0'/);

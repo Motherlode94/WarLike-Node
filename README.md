@@ -51,3 +51,7 @@ Pistes audio, import direct dans WarLike Studio, pipeline de synchronisation vid
 - Un test Playwright génère deux vidéos de couleurs différentes avec FFmpeg et vérifie que le résultat composite contient les deux couleurs. Des tests d'export via FFprobe sont également définis dans la CI.
 
 La vérification syntaxique a été effectuée ; l'exécution complète du workflow GitHub Actions et les tests sur téléphone ne sont **pas encore confirmés**.
+
+## Version et politique de sécurité
+
+Version 2.0.0 (`package.json`). Le site est servi avec la politique de `_headers` : scripts de ce site uniquement ; images et vidéos importées par l'utilisateur. Le script de `extensions.html` vit dans `extensions.js`. `npm test` lance aussi `tests/policy.test.mjs`.
